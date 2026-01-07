@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr Phú Vibecoding | DMP AI Dev</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+  --primary: #ea8f10;
+  --radius: 1.125rem;
+}
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+        }
+        .glass-panel:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .custom-btn {
+            background: var(--primary);
+            color: #000;
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+        }
+        .custom-btn:hover {
+            background: var(--secondary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(138, 43, 226, 0.4);
+        }
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0E17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[var(--primary)] selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 border-b border-white/10 bg-[#0A0E17]/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div id="nav-logo-container" class="w-10 h-10 rounded-lg overflow-hidden bg-white/10 flex items-center justify-center">
+                        <!-- Logo Injected via JS -->
+                        <i data-lucide="cpu" class="text-[var(--primary)]"></i>
+                    </div>
+                    <span id="nav-brand" class="font-bold text-xl tracking-tight font-mono">DMP AI Dev</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#services" class="text-gray-300 hover:text-[var(--primary)] transition-colors">Dịch vụ</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-[var(--primary)] transition-colors">Dự án</a>
+                    <a href="#training" class="text-gray-300 hover:text-[var(--primary)] transition-colors">Đào tạo</a>
+                    <a href="#contact" class="px-4 py-2 border border-[var(--primary)] text-[var(--primary)] rounded-[var(--radius)] hover:bg-[var(--primary)] hover:text-black transition-all">Liên hệ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-[var(--primary)] rounded-full mix-blend-screen filter blur-[120px] opacity-20"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-[var(--secondary)] rounded-full mix-blend-screen filter blur-[120px] opacity-20"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[var(--primary)] animate-pulse"></span>
+                    <span class="text-sm font-mono text-gray-300">Vibe Coding & AI Revolution</span>
+                </div>
+                <h1 id="hero-title" class="text-5xl lg:text-7xl font-bold leading-tight">
+                    Xây dựng tương lai với <span class="gradient-text">Tư duy AI</span>
+                </h1>
+                <p id="hero-desc" class="text-lg text-gray-400 max-w-xl">
+                    Đồng Minh Phú – Định nghĩa lại cách thế giới xây dựng phần mềm. Tối ưu hóa chuyển đổi số bằng công nghệ AI và Vibe Coding.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#contact" class="custom-btn px-8 py-4 font-semibold flex items-center space-x-2">
+                        <span>Tư vấn ngay</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 glass-panel hover:bg-white/10 transition-all font-semibold">
+                        Xem dự án
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <div id="hero-image-container" class="relative z-10 rounded-2xl overflow-hidden glass-panel p-2">
+                    <!-- Image injected via JS -->
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=800" alt="AI Future" class="w-full h-auto rounded-xl grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <!-- Floating Elements -->
+                <div class="absolute -bottom-6 -left-6 glass-panel p-4 z-20 animate-bounce" style="animation-duration: 3s;">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-green-500/20 p-2 rounded-lg text-green-400">
+                            <i data-lucide="code-2"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Công nghệ</p>
+                            <p class="font-bold font-mono">Vibe Coding</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Services -->
+    <section id="services" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Dịch vụ <span class="text-[var(--primary)]">Đột phá</span></h2>
+                <p class="text-gray-400">Giải pháp công nghệ toàn diện cho doanh nghiệp 4.0</p>
+            </div>
+
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Services injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Dự án <span class="text-[var(--secondary)]">Tiêu biểu</span></h2>
+                    <p class="text-gray-400">Những sản phẩm được xây dựng bằng Vibe Coding & AI.</p>
+                </div>
+                <div class="flex space-x-2 mt-4 md:mt-0">
+                    <button class="px-4 py-1.5 rounded-full bg-white/10 text-sm hover:bg-[var(--primary)] hover:text-black transition-colors">All</button>
+                    <button class="px-4 py-1.5 rounded-full bg-white/5 text-sm hover:bg-[var(--primary)] hover:text-black transition-colors">Web AI</button>
+                    <button class="px-4 py-1.5 rounded-full bg-white/5 text-sm hover:bg-[var(--primary)] hover:text-black transition-colors">App</button>
+                </div>
+            </div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolio Items injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--primary)]/10 to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-[var(--primary)] filter blur-[60px] opacity-30"></div>
+                
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-4">Kết nối với <span class="gradient-text">DMP AI Dev</span></h2>
+                    <p class="text-gray-400">Để lại thông tin, tôi sẽ liên hệ tư vấn giải pháp AI phù hợp nhất cho bạn.</p>
+                </div>
+
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Họ tên</label>
+                            <input type="text" name="name" required class="w-full bg-black/40 border border-white/10 rounded-[var(--radius)] px-4 py-3 focus:outline-none focus:border-[var(--primary)] transition-colors text-white placeholder-gray-600" placeholder="Nguyễn Văn A">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                            <input type="email" name="email" required class="w-full bg-black/40 border border-white/10 rounded-[var(--radius)] px-4 py-3 focus:outline-none focus:border-[var(--primary)] transition-colors text-white placeholder-gray-600" placeholder="email@example.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Tin nhắn</label>
+                        <textarea name="message" required rows="4" class="w-full bg-black/40 border border-white/10 rounded-[var(--radius)] px-4 py-3 focus:outline-none focus:border-[var(--primary)] transition-colors text-white placeholder-gray-600" placeholder="Tôi cần tư vấn về..."></textarea>
+                    </div>
+                    
+                    <div id="form-message" class="hidden p-4 rounded bg-green-500/20 text-green-400 text-center font-medium"></div>
+
+                    <button type="submit" class="w-full custom-btn py-4 font-bold text-lg shadow-lg shadow-blue-900/20">
+                        Gửi tin nhắn
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-black py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <h3 class="font-bold font-mono text-xl">DMP AI Dev</h3>
+                <p class="text-gray-500 text-sm mt-1">© 2024 Mr Phú Vibecoding</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-[var(--primary)]"><i data-lucide="facebook"></i></a>
+                <a href="#" class="text-gray-400 hover:text-[var(--primary)]"><i data-lucide="github"></i></a>
+                <a href="#" class="text-gray-400 hover:text-[var(--primary)]"><i data-lucide="linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="v.js"></script>
+</body>
+</html>

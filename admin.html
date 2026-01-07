@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS Dashboard | DMP AI Dev</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --radius: 0.5rem;
+        }
+        body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+        .sidebar-link.active { background: #e0f2fe; color: #0284c7; border-right: 3px solid #0284c7; }
+    </style>
+</head>
+<body>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="fixed inset-0 z-50 bg-slate-900 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-6 text-center text-slate-800">Admin Login</h2>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Password</label>
+                    <input type="password" id="admin-pass" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter password">
+                </div>
+                <p id="login-error" class="text-red-500 text-sm hidden">Sai mật khẩu. Thử lại.</p>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">Access Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="dashboard" class="hidden flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-slate-200 flex flex-col">
+            <div class="p-6 border-b border-slate-100">
+                <h1 class="text-xl font-bold text-slate-800">DMP CMS</h1>
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <button onclick="app.switchTab('settings')" id="tab-settings" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded text-slate-600 hover:bg-slate-50 transition">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Cấu hình chung</span>
+                </button>
+                <button onclick="app.switchTab('services')" id="tab-services" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded text-slate-600 hover:bg-slate-50 transition">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    <span>Dịch vụ</span>
+                </button>
+                <button onclick="app.switchTab('portfolio')" id="tab-portfolio" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded text-slate-600 hover:bg-slate-50 transition">
+                    <i data-lucide="image" class="w-5 h-5"></i>
+                    <span>Dự án</span>
+                </button>
+                <button onclick="app.switchTab('leads')" id="tab-leads" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded text-slate-600 hover:bg-slate-50 transition">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span>Khách hàng (Leads)</span>
+                </button>
+            </nav>
+            <div class="p-4 border-t">
+                <a href="index.html" target="_blank" class="flex items-center space-x-2 text-sm text-blue-600 hover:underline">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>Xem Website</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-8">
+            
+            <!-- Settings View -->
+            <div id="view-settings" class="space-y-6">
+                <h2 class="text-2xl font-bold text-slate-800">Cấu hình Website</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Tên thương hiệu</label>
+                            <input type="text" id="cfg-brand" class="w-full border p-2 rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Màu chủ đạo (Hex)</label>
+                            <input type="color" id="cfg-color" class="w-full h-10 border p-1 rounded cursor-pointer">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Slogan (Hero)</label>
+                        <textarea id="cfg-tagline" class="w-full border p-2 rounded" rows="3"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Email nhận liên hệ</label>
+                        <input type="email" id="cfg-email" class="w-full border p-2 rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Ảnh Hero (Upload)</label>
+                        <input type="file" id="cfg-hero-img" accept="image/*" class="w-full border p-2 rounded">
+                        <p class="text-xs text-gray-500 mt-1">Ảnh sẽ được chuyển thành Base64. Giữ kích thước nhỏ (< 2MB).</p>
+                    </div>
+                    <button onclick="app.saveSettings()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Lưu Cấu Hình</button>
+                </div>
+            </div>
+
+            <!-- Services View -->
+            <div id="view-services" class="hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-slate-800">Quản lý Dịch vụ</h2>
+                    <button onclick="app.addService()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">+ Thêm mới</button>
+                </div>
+                <div id="services-list" class="grid gap-4">
+                    <!-- JS Injected -->
+                </div>
+            </div>
+
+            <!-- Portfolio View -->
+            <div id="view-portfolio" class="hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-slate-800">Danh sách Dự án</h2>
+                    <button onclick="app.addProject()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">+ Thêm dự án</button>
+                </div>
+                <div id="portfolio-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- JS Injected -->
+                </div>
+            </div>
+
+            <!-- Leads View -->
+            <div id="view-leads" class="hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-slate-800">Danh sách Liên hệ</h2>
+                    <button onclick="app.clearLeads()" class="text-red-600 text-sm hover:underline">Xóa tất cả</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50 border-b">
+                            <tr>
+                                <th class="p-4 text-sm font-semibold text-slate-600">Ngày</th>
+                                <th class="p-4 text-sm font-semibold text-slate-600">Tên</th>
+                                <th class="p-4 text-sm font-semibold text-slate-600">Email</th>
+                                <th class="p-4 text-sm font-semibold text-slate-600">Tin nhắn</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-table-body">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="v.js"></script>
+</body>
+</html>
